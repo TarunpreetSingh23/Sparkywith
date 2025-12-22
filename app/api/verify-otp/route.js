@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { otpStore } from "../send-otp/route";
 import { SignJWT } from "jose";
 import { cookies } from "next/headers";

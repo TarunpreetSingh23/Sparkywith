@@ -12,7 +12,7 @@ export default function Footer() {
   const headingClass = "text-xl font-bold mb-4 text-white";
 
   return (
-    <footer className="relative bg-gray-900 text-white overflow-hidden border-t border-gray-700">
+    <footer className="relative bg-[#030712] text-white overflow-hidden border-t border-gray-700">
       {/* Content Container */}
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 relative z-10">
         

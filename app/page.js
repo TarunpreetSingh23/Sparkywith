@@ -4,10 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
 import { useSession } from "next-auth/react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Star, ArrowRight, ShieldCheck, Sparkles, MapPin } from "lucide-react";
 import HeroCarousel from "@/components/herocarosel";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 
 // --- Mock Data ---
 const MOST_BOOKED_SERVICES = [
@@ -49,11 +49,7 @@ const EVENT_CATEGORIES = [
 // --- Sub-Components ---
 
 const ServiceCard = ({ service }) => (
-  <motion.div
-    whileHover={{ y: -10 }}
-    transition={{ type: "spring", stiffness: 300 }}
-    className="group relative bg-[#111827]/40 backdrop-blur-xl border border-white/5 rounded-[24px] overflow-hidden shadow-2xl"
-  >
+  <div className="group relative bg-[#111827]/40 backdrop-blur-xl border border-white/5 rounded-[24px] overflow-hidden shadow-2xl transition-transform duration-300 hover:-translate-y-2">
     <Link href={service.href}>
       <div className="relative h-48 sm:h-56 w-full overflow-hidden">
         <Image
@@ -88,7 +84,7 @@ const ServiceCard = ({ service }) => (
         </div>
       </div>
     </Link>
-  </motion.div>
+  </div>
 );
 
 const CategorySection = ({ title, categories, viewAllHref }) => (
@@ -106,11 +102,7 @@ const CategorySection = ({ title, categories, viewAllHref }) => (
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         {categories.slice(0, 7).map((cat) => (
-          <motion.div
-            key={cat.id}
-            whileHover={{ scale: 1.02 }}
-            className="group relative h-40 md:h-52 rounded-2xl overflow-hidden border border-white/5 shadow-xl"
-          >
+          <div key={cat.id} className="group relative h-40 md:h-52 rounded-2xl overflow-hidden border border-white/5 shadow-xl transition-transform duration-300 hover:scale-[1.02]">
             <Link href={cat.href}>
               <Image
                 src={cat.image}
@@ -123,12 +115,12 @@ const CategorySection = ({ title, categories, viewAllHref }) => (
                 <p className="text-white font-bold text-sm md:text-lg leading-tight line-clamp-2">{cat.name}</p>
               </div>
             </Link>
-          </motion.div>
+          </div>
         ))}
 
         <Link
           href={viewAllHref}
-          className="relative h-40 md:h-52 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-600 to-indigo-900 flex flex-col items-center justify-center text-center p-6 shadow-xl hover:shadow-blue-500/20 transition-all border border-white/10"
+          className="relative h-40 md:h-52 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-600 to-indigo-900 flex flex-col items-center justify-center text-center p-6 shadow-xl hover:shadow-blue-500/20 transition-all border border-white/10 active:scale-95"
         >
           <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-3">
              <ArrowRight className="text-white" />
@@ -143,18 +135,13 @@ const CategorySection = ({ title, categories, viewAllHref }) => (
 function PageLoader() {
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#030712] z-[100]">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="relative"
-      >
-        <Image src="/images/LOGO (2).jpg" alt="Logo" width={200} height={60} className="mb-10 rounded-xl" />
-        <div className="w-48 h-1 bg-gray-800 rounded-full overflow-hidden">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative flex flex-col items-center">
+        <Image src="/images/LOGO (2).jpg" alt="Logo" width={180} height={60} className="mb-10 rounded-2xl shadow-2xl" />
+        <div className="w-56 h-[2px] bg-gray-800 rounded-full overflow-hidden">
           <motion.div 
             initial={{ x: "-100%" }}
             animate={{ x: "100%" }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+            transition={{ repeat: Infinity, duration: 1.2, ease: "circIn" }}
             className="h-full w-full bg-gradient-to-r from-transparent via-blue-500 to-transparent"
           />
         </div>
@@ -281,7 +268,7 @@ export default function Home() {
       </main>
 
       {/* 5. Footer */}
-      <footer className="bg-black/40 border-t border-white/5 pt-20 pb-10">
+      {/* <footer className="bg-black/40 border-t border-white/5 pt-20 pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-1 md:col-span-1">
@@ -320,7 +307,18 @@ export default function Home() {
             &copy; {new Date().getFullYear()} Sparky Services. Crafted for Excellence.
           </div>
         </div>
-      </footer>
+      </footer> */}
+
+      {/* Added a simple CSS shimmer animation for the loader since motion is removed */}
+      <style jsx>{`
+        @keyframes shimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        .animate-shimmer {
+          animation: shimmer 1.5s infinite linear;
+        }
+      `}</style>
     </div>
   );
 }

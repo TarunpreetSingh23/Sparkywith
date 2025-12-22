@@ -55,17 +55,17 @@ export default function Navbar() {
   /* ================= MENU ITEMS ================= */
   const mobileMenuItems = [
     { name: "Home", href: "/", icon: <IoHomeSharp /> },
-    { name: "Explore", href: "/haute", icon: <GiHamburgerMenu /> },
+    { name: "Explore", href: "/beauty", icon: <GiHamburgerMenu /> },
     { name: "About", href: "/about", icon: <IoMdInformationCircleOutline /> },
     { name: "Support", href: "/contact", icon: <FaPhoneAlt /> },
     {
-      name: user ? "Profile" : "Login",
+      name: user ? "Profile" : "Profile",
       href: user ? "/user" : "/login",
-      icon: user ? <CgProfile /> : <FaCirclePlus />,
+      icon: user ? <CgProfile /> : <CgProfile />,
     },
   ];
 
-  const desktopLinks = ["Home", "Cleaning", "Beauty", "Event Decor", "About"];
+  const desktopLinks = ["Home", "Clean", "Beauty", "Event Decor", "About"];
 
   /* ================= NAV ANIMATION ================= */
   const navVariants = {

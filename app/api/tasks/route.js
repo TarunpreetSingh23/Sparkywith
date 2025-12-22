@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import Task from "@/models/task"; // Make sure your Task model is imported
 // import connectDB from "@/utils/connectDB"; // Your DB connection helper
 import { connects } from "@/dbconfig/dbconfig";

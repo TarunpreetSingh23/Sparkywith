@@ -116,3 +116,13 @@
 .animate-loaderLine {
     animation: loaderLine 2s ease-in-out forwards;
 }
+/* 🔒 Disable system font scaling (WebView safe) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

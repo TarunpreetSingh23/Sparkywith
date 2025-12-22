@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { NextResponse } from "next/server";
 // import dbConnect from "@/lib/dbConnect"; // your db connection helper
 import { connects } from "@/dbconfig/dbconfig";
